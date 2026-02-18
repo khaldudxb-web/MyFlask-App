@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+
+{% block title %}Add Employee - My Flask App{% endblock %}
+
+{% block extra_css %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary-start: #667eea;
+        --primary-end: #764ba2;
+        --bg-color: #f5f7fa;
+        --card-bg: #ffffff;
+        --text-dark: #2d3748;
+        --text-muted: #718096;
+        --border-color: #e2e8f0;
+        --success-color: #48bb78;
+        --error-color: #f56565;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background: linear-gradient(135deg, var(--bg-color) 0%, #f0f4f8 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+    }
+
+    .add-employee-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 2rem 1rem;
+        min-height: 100vh;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 900px;
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        padding: 2.5rem;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card h2 {
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+
+    .card h2::before {
+        content: "👤 ";
+        margin-right: 0.5rem;
+    }
+
+    .flash {
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .flash.success {
+        background: rgba(72, 187, 120, 0.15);
+        color: var(--success-color);
+        border-left: 4px solid var(--success-color);
+    }
+
+    .flash.success::before {
+        content: "✓ ";
+        margin-right: 0.5rem;
+        font-weight: bold;
+    }
+
+    .flash.error {
+        background: rgba(245, 101, 101, 0.15);
+        color: var(--error-color);
+        border-left: 4px solid var(--error-color);
+    }
+
+    .flash.error::before {
+        content: "⚠ ";
+        margin-right: 0.5rem;
+    }
+
+    .employee-form .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .field label {
+        display: block;
+        margin-bottom: 0.6rem;
+        color: var(--text-dark);
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    .field input {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        background: #fafbfc;
+        transition: var(--transition);
+        color: var(--text-dark);
+    }
+
+    .field input::placeholder {
+        color: var(--text-muted);
+    }
+
+    .field input:hover {
+        border-color: #cbd5e0;
+        background: #ffffff;
+    }
+
+    .field input:focus {
+        outline: none;
+        border-color: var(--primary-start);
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .field input[type="number"]::-webkit-outer-spin-button,
+    .field input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .btn {
+        padding: 0.85rem 1.75rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+    .btn-primary::before {
+        content: "➕ ";
+        margin-right: 0.5rem;
+    }
+
+    .btn-secondary {
+        background: var(--border-color);
+        color: var(--text-dark);
+        border: 2px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background: #e2e8f0;
+        border-color: #cbd5e0;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary::before {
+        content: "✕ ";
+        margin-right: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .card {
+            padding: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+        }
+
+        .employee-form .grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .actions {
+            flex-direction: column-reverse;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .add-employee-wrap {
+            padding: 1rem;
+        }
+
+        .card {
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .field label {
+            font-size: 0.9rem;
+        }
+
+        .field input {
+            padding: 0.75rem 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            gap: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="add-employee-wrap">
+  <div class="card">
+    <h2>Add Employee</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('add_employee') }}" class="employee-form">
+      <div class="grid">
+        <div class="field">
+          <label for="EmpID">Employee ID *</label>
+          <input id="EmpID" name="EmpID" type="text" placeholder="001" required>
+        </div>
+
+        <div class="field">
+          <label for="EmpName">Employee Name *</label>
+          <input id="EmpName" name="EmpName" type="text" placeholder="John Doe" required>
+        </div>
+
+        <div class="field">
+          <label for="EmpAge">Age *</label>
+          <input id="EmpAge" name="EmpAge" type="number" placeholder="25" required>
+        </div>
+
+        <div class="field">
+          <label for="EmpDesignation">Designation *</label>
+          <input id="EmpDesignation" name="EmpDesignation" type="text" placeholder="Software Engineer" required>
+        </div>
+
+        <div class="field">
+          <label for="EmpSalary">Salary</label>
+          <input id="EmpSalary" name="EmpSalary" type="number" step="0.01" placeholder="50000">
+        </div>
+
+        <div class="field">
+          <label for="Empphone">Phone</label>
+          <input id="Empphone" name="Empphone" type="tel" placeholder="+1 (555) 555-5555">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Add Employee</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

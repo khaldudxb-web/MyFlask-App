@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends "base.html" %}
+
+{% block title %}Dashboard - My Flask App{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Welcome to Employee Management System, {{ username }}!</h1>
+</div>
+<button><a href="/add_employee">Add Employees</a></button>
+<button><a href="/view_employees">View Employees</a></button>
+<button><a href="/create_employee">Create Employees</a></button>
+
+
+{% endblock %}
+
+</html>

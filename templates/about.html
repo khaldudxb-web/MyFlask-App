@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - My Flask App{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .about-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .about-header h1 {
+        font-size: 2.5rem;
+        color: #667eea;
+        margin-bottom: 1rem;
+    }
+    
+    .about-header p {
+        font-size: 1.1rem;
+        color: #666;
+    }
+    
+    .about-section {
+        background: white;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .about-section h2 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+    }
+    
+    .about-section p {
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+    
+    .mission-vision {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+    
+    .mission-card,
+    .vision-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .mission-card h3,
+    .vision-card h3 {
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .mission-card p,
+    .vision-card p {
+        color: rgba(255,255,255,0.9);
+    }
+    
+    .team-section {
+        margin-top: 3rem;
+    }
+    
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .team-member {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    
+    .team-member:hover {
+        transform: translateY(-5px);
+    }
+    
+    .team-member-avatar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+    }
+    
+    .team-member-info {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .team-member-info h3 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
+    }
+    
+    .team-member-info p {
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+    
+    .value-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: #f9f9f9;
+        border-radius: 8px;
+    }
+    
+    .value-item h3 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
+    }
+    
+    .value-item p {
+        color: #666;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <h1>About MyApp</h1>
+        <p>Learn more about our company, mission, and the team behind it</p>
+    </div>
+    
+    <div class="about-section">
+        <h2>Our Story</h2>
+        <p>
+            MyApp was founded in 2024 with a simple vision: to create innovative web solutions 
+            that empower businesses and individuals to achieve their goals. What started as a 
+            small project has grown into a thriving platform trusted by thousands of users worldwide.
+        </p>
+        <p>
+            We believe in the power of technology to transform ideas into reality. Our team is 
+            dedicated to delivering exceptional products and services that exceed expectations.
+        </p>
+    </div>
+    
+    <div class="about-section">
+        <h2>Our Mission & Vision</h2>
+        <div class="mission-vision">
+            <div class="mission-card">
+                <h3>🎯 Our Mission</h3>
+                <p>
+                    To provide cutting-edge web solutions that help businesses grow and succeed 
+                    in the digital world.
+                </p>
+            </div>
+            <div class="vision-card">
+                <h3>🚀 Our Vision</h3>
+                <p>
+                    To be the leading provider of innovative, reliable, and user-friendly web 
+                    applications globally.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="about-section">
+        <h2>Our Values</h2>
+        <div class="values-grid">
+            <div class="value-item">
+                <h3>💡 Innovation</h3>
+                <p>We continuously innovate and improve our products</p>
+            </div>
+            <div class="value-item">
+                <h3>🤝 Integrity</h3>
+                <p>We operate with honesty and transparency</p>
+            </div>
+            <div class="value-item">
+                <h3>⭐ Excellence</h3>
+                <p>We strive for the highest quality in everything</p>
+            </div>
+            <div class="value-item">
+                <h3>🌍 Community</h3>
+                <p>We believe in building a strong community</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="about-section team-section">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-member-avatar">👨‍💼</div>
+                <div class="team-member-info">
+                    <h3>John Smith</h3>
+                    <p>Founder & CEO</p>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">👩‍💻</div>
+                <div class="team-member-info">
+                    <h3>Sarah Johnson</h3>
+                    <p>Lead Developer</p>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">👨‍🎨</div>
+                <div class="team-member-info">
+                    <h3>Mike Davis</h3>
+                    <p>UI/UX Designer</p>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">👩‍📊</div>
+                <div class="team-member-info">
+                    <h3>Emma Wilson</h3>
+                    <p>Product Manager</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="about-section">
+        <h2>Why Choose Us?</h2>
+        <p>
+            ✓ Experienced team of professionals with years of industry expertise<br>
+            ✓ Cutting-edge technology and best practices<br>
+            ✓ 24/7 customer support and responsive service<br>
+            ✓ Competitive pricing and flexible solutions<br>
+            ✓ Proven track record of successful projects<br>
+            ✓ Commitment to continuous improvement and innovation
+        </p>
+    </div>
+</div>
+{% endblock %}

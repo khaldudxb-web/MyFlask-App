@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Login - My Flask App{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Sign in to MyApp</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autocomplete="username" placeholder="your.username">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+
+      <div class="form-row">
+        <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+        <a class="alt-link" href="{{ url_for('register') }}">Create account</a>
+      </div>
+
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

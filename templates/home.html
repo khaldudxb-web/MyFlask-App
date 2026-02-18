@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - My Flask App</title>
+   <link rel="stylesheet" href="static/css/style.css"/>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MyApp</div>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/user/{{name1}}">User Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Welcome {{name1}} to MyApp</h1>
+            <p>A professional and simple web application built with Flask</p>
+            <a href="#features" class="btn">Get Started</a>
+        </div>
+    </section>
+    
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>⚡ Fast</h3>
+                    <p>Lightning-fast performance optimized for modern web browsers</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Secure</h3>
+                    <p>Built with security best practices to keep your data safe</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 Responsive</h3>
+                    <p>Works seamlessly across all devices and screen sizes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contact">
+        <p>&copy; 2026 MyApp. All rights reserved.</p>
+    </footer>
+</body>
+</html>
