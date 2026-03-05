@@ -228,7 +228,6 @@
                     <th>Name</th>
                     <th>Age</th>
                     <th>Designation</th>
-                    <th>Salary</th>
                     <th>Phone</th>
                 </tr>
             </thead>
@@ -239,7 +238,7 @@
                     <td>{{ emp.EmpName or emp['EmpName'] or '-' }}</td>
                     <td>{{ emp.EmpAge or emp['EmpAge'] or '-' }}</td>
                     <td>{{ emp.EmpDesignation or emp['EmpDesignation'] or '-' }}</td>
-                    <td>Rs.{{ "%.2f"|format(emp.EmpSalary or emp['EmpSalary'] or 0) }}</td>
+                    
                     <td>{{ emp.Empphone or emp['Empphone'] or '-' }}</td>
                 </tr>
                 {% endfor %}

@@ -1,9 +1,22 @@
 from flask import Flask, render_template, redirect, url_for, session, request, flash
 import pymysql
 from werkzeug.utils import secure_filename
+import os
 
 app = Flask(__name__)
 app.secret_key = 'my_login_page'
+
+# Upload configuration
+UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'uploads')
+ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif', 'xlsx', 'xls', 'csv'}
+
+if not os.path.exists(UPLOAD_FOLDER):
+    os.makedirs(UPLOAD_FOLDER)
+
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 def get_db_connection():
     return pymysql.connect(
@@ -129,7 +142,11 @@ def logout():
     session.clear()
     return redirect(url_for('login'))
 
-@app.route('/upload', methods=['POST'])
+@app.route('/upload')
+def upload():
+    return render_template('upload.html')
+
+@app.route('/uploader', methods=['POST'])
 def upload_file():
     if 'username' not in session:
         return redirect(url_for('login'))
